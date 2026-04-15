@@ -1,0 +1,27 @@
+﻿@model List<Club_Management_System.Models.Member>
+
+<h2>Members</h2>
+    
+<a asp-action="Add" class="btn btn-primary mb-3">Add New Member</a>
+
+<table class="table">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Phone Number</th>
+            <th>Actions</th>
+        </tr>
+
+        @foreach (var member in Model)
+        {
+            <tr>
+            <td>@member.Id</td>
+                <td>@member.Name</td>
+                <td>@member.PhoneNumber</td>
+                <td>
+                    <a asp-action="Update" asp-route-id="@member.Id" class="btn btn-outline-success">Update</a>
+                    <a asp-action="Delete" asp-route-id="@member.Id" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+}
+</table>

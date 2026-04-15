@@ -1,0 +1,30 @@
+﻿@model List<Club_Management_System.Models.Registration>
+
+    <h2>Registrations</h2>
+<a asp-action="Add" class="btn btn-primary mb-3">Add New Registration</a>
+
+<table class="table">
+        <tr>
+            <th>Id</th>
+            <th>Member Name</th>
+            <th>Activity Name</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+        @foreach (var registration in Model)
+        {
+            <tr>
+            <td>@registration.Id</td>
+                <td>@registration.Member.Name</td>
+                <td>@registration.Activity.Name</td>
+            <td>@registration.RegistrationDate.ToShortDateString()</td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@registration.Id" class="btn btn-danger">Delete</a>
+                </td>
+                <td>
+                <a asp-action="Update" asp-route-id="@registration.Id" class="btn btn-outline-success">Update</a>
+                </td>
+            </tr>
+        }
+
+</table>
